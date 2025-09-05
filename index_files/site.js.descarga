@@ -1,0 +1,44 @@
+﻿$(document).ready(function () {
+    $('#frmSearch .iconoBusqueda').click(function () {
+        $('#frmSearch').submit();
+    });
+});
+
+function abrirMenuMovil() {
+    let body = document.querySelector('body');
+
+    if (body.classList.contains('headerOpen')) {
+        body.classList.remove('headerOpen');
+        document.getElementById('iconoBtnMenuHambuerguesa').classList.remove('simple-cerrar');
+        document.getElementById('iconoBtnMenuHambuerguesa').classList.add('simple-hamburguesa');
+
+        let itemsMenu = document.querySelectorAll('.listItemsMenu .itemMenu ');
+
+        for (var i = 0; i < itemsMenu.length; i++) {
+            let itemMenu = itemsMenu[i]
+            itemMenu.classList.remove('active');
+        }
+    }
+    else {
+        body.classList.add('headerOpen');
+        document.getElementById('iconoBtnMenuHambuerguesa').classList.add('simple-cerrar');
+        document.getElementById('iconoBtnMenuHambuerguesa').classList.remove('simple-hamburguesa');
+    }
+}
+
+let itemsMenu = document.querySelectorAll('.listItemsMenu .itemMenu');
+
+for (var i = 0; i < itemsMenu.length; i++) {
+    let itemMenu = itemsMenu[i]
+
+    itemMenu.addEventListener("click", function () {
+        if (this.classList.contains('active')) {
+            this.classList.remove('active');
+
+
+        } else {
+            this.classList.add('active');
+        }
+
+    });
+}
